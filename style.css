@@ -1,0 +1,685 @@
+/* ==========================================================================
+   Bright Future Training Academy - shared stylesheet for Assignment 3
+   Used by index.html, planner.html and registration.html
+   ========================================================================== */
+
+:root {
+    --brown-900: #3e2c23;
+    --brown-800: #4e342e;
+    --brown-700: #5d4037;
+    --brown-600: #6d4c41;
+    --brown-400: #8d6e63;
+    --brown-300: #a1887f;
+    --tan-500: #c58b4f;
+    --tan-300: #d7b899;
+    --tan-100: #f9e7cf;
+    --cream: #f6eee3;
+    --card: #fffaf3;
+    --white: #fff8ef;
+    --green: #2f6b3f;
+    --green-bg: #e7f2e9;
+    --red: #a03a2b;
+    --red-bg: #fbe9e5;
+    --amber: #8a5a00;
+    --amber-bg: #fdf1d8;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(62, 44, 35, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Patrick Hand", "Comic Sans MS", cursive;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--brown-900);
+    background-color: var(--cream);
+}
+
+h1,
+h2,
+h3,
+legend {
+    font-family: "Gaegu", "Patrick Hand", cursive;
+    color: var(--brown-600);
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 1.9rem;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--tan-500);
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin: 18px 0 8px;
+}
+
+a {
+    color: var(--brown-600);
+}
+
+/* ---------- Header and navigation ---------- */
+
+header {
+    background-color: var(--brown-700);
+    color: var(--white);
+    padding: 22px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    color: #f3d9b1;
+}
+
+header p {
+    margin: 4px 0 0;
+}
+
+nav {
+    background-color: var(--brown-400);
+    padding: 8px 12px;
+    text-align: center;
+}
+
+nav a {
+    display: inline-block;
+    color: var(--white);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 10px;
+    margin: 2px 4px;
+    border-radius: 6px;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: var(--brown-600);
+    text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+    background-color: var(--brown-800);
+    text-decoration: underline;
+}
+
+/* ---------- Page layout ---------- */
+
+.wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 18px;
+}
+
+.card {
+    background-color: var(--card);
+    border: 2px solid var(--tan-300);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card > :last-child {
+    margin-bottom: 0;
+}
+
+.lede {
+    font-size: 1.2rem;
+    margin-top: 0;
+}
+
+.muted {
+    color: #6d5a50;
+    font-size: 0.92rem;
+}
+
+.note {
+    background-color: var(--tan-100);
+    border: 2px dashed var(--tan-500);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+}
+
+.note p {
+    margin: 6px 0;
+}
+
+/* ---------- Home page summary ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 16px 0 4px;
+}
+
+.stat {
+    background-color: var(--cream);
+    border: 2px solid var(--tan-300);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-family: "Gaegu", cursive;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--brown-700);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #6d5a50;
+}
+
+.chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+.chips li {
+    background-color: var(--tan-100);
+    border: 1px solid var(--tan-500);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.92rem;
+}
+
+.hero-figure {
+    margin: 16px 0 0;
+    text-align: center;
+}
+
+.hero-figure img {
+    width: 100%;
+    max-width: 560px;
+    border: 4px solid var(--tan-500);
+    border-radius: var(--radius);
+}
+
+/* ---------- Planner: filters ---------- */
+
+.filters {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+}
+
+@media (max-width: 760px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field label,
+.field-label {
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--brown-300);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--brown-900);
+    background-color: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--tan-500);
+    outline-offset: 1px;
+    background-color: #fff3e0;
+}
+
+/* ---------- Planner: two columns ---------- */
+
+.planner-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 960px) {
+    .planner-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--brown-300);
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+}
+
+caption {
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: bold;
+    color: var(--brown-600);
+    background-color: var(--tan-100);
+    caption-side: top;
+}
+
+th,
+td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e3d3c2;
+    text-align: left;
+    vertical-align: middle;
+}
+
+thead th {
+    background-color: var(--brown-600);
+    color: var(--white);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fdf7ef;
+}
+
+.num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.course-name {
+    font-weight: bold;
+}
+
+.course-desc {
+    display: block;
+    font-weight: normal;
+    font-size: 0.85rem;
+    color: #6d5a50;
+}
+
+.tag {
+    display: inline-block;
+    background-color: var(--tan-100);
+    border: 1px solid var(--tan-500);
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.seat-limit {
+    display: block;
+    font-size: 0.78rem;
+    color: #7a6459;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    font-family: "Gaegu", "Patrick Hand", cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    background-color: var(--brown-600);
+    border: 2px solid var(--brown-600);
+    border-radius: 999px;
+    padding: 7px 18px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--tan-500);
+    border-color: var(--tan-500);
+    color: var(--brown-900);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--brown-900);
+    outline-offset: 2px;
+}
+
+.btn--small {
+    font-size: 0.92rem;
+    padding: 4px 12px;
+}
+
+.btn--ghost {
+    background-color: transparent;
+    color: var(--brown-600);
+}
+
+.btn--ghost:hover {
+    background-color: var(--tan-100);
+    color: var(--brown-900);
+}
+
+.btn--danger {
+    background-color: transparent;
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.btn--danger:hover {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+.btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Planner: quotation ---------- */
+
+.summary-list {
+    margin: 0;
+    padding: 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e3d3c2;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row dt {
+    color: #6d5a50;
+}
+
+.summary-row dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.summary-row--total {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--brown-800);
+}
+
+.summary-row--total dt,
+.summary-row--total dd {
+    color: var(--brown-800);
+}
+
+.qty-input {
+    width: 72px;
+    text-align: center;
+}
+
+/* The quantity box is the one place where a fixed width must win. The generic
+   rule input[type="number"] { width: 100% } above uses an attribute selector
+   (specificity 0,1,1) which outranks a plain .qty-input class (0,1,0), so the
+   box was collapsing to its table cell and hiding the digit behind the spinner.
+   Repeating the attribute here wins, and 4px of padding leaves room for both
+   the number and the arrows. */
+input[type="number"].qty-input {
+    width: 4.25rem;
+    min-width: 4.25rem;
+    padding: 6px 2px;
+    text-align: center;
+}
+
+td.qty-cell {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* The quantity box is the one place where a fixed width must win. The generic
+   rule input[type="number"] { width: 100% } above uses an attribute selector
+   (specificity 0,1,1) which outranks a plain .qty-input class (0,1,0), so the
+   box was collapsing to its table cell and hiding the digit behind the spinner.
+   Repeating the attribute here wins, and 4px of padding leaves room for both
+   the number and the arrows. */
+input[type="number"].qty-input {
+    width: 4.25rem;
+    min-width: 4.25rem;
+    padding: 6px 2px;
+    text-align: center;
+}
+
+td.qty-cell {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.remove-btn {
+    font-family: inherit;
+    font-size: 1rem;
+    background: none;
+    border: none;
+    color: var(--red);
+    cursor: pointer;
+    padding: 2px 6px;
+    text-decoration: underline;
+}
+
+.empty-state {
+    color: #6d5a50;
+    font-style: italic;
+    padding: 10px 0;
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+    margin: 10px 0 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message--ok {
+    background-color: var(--green-bg);
+    border: 1px solid #9cc4a5;
+    color: var(--green);
+}
+
+.message--error {
+    background-color: var(--red-bg);
+    border: 1px solid #e0a99c;
+    color: var(--red);
+}
+
+.message--warn {
+    background-color: var(--amber-bg);
+    border: 1px solid #e3c078;
+    color: var(--amber);
+}
+
+/* ---------- Form ---------- */
+
+form {
+    background-color: var(--card);
+    border: 2px solid var(--tan-300);
+    border-radius: var(--radius);
+    padding: 18px;
+}
+
+fieldset {
+    border: 2px solid var(--brown-300);
+    border-radius: var(--radius);
+    padding: 12px 16px 16px;
+    margin: 0 0 18px;
+}
+
+legend {
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0 6px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.field-error {
+    display: block;
+    min-height: 1.15em;
+    font-size: 0.85rem;
+    color: var(--red);
+}
+
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 4px 0 6px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.choice label {
+    font-weight: normal;
+}
+
+.counter {
+    display: block;
+    text-align: right;
+    font-size: 0.85rem;
+    color: #6d5a50;
+}
+
+.counter--limit {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+/* ---------- Confirmation panel ---------- */
+
+#confirmation {
+    margin-top: 20px;
+}
+
+.confirm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px 18px;
+    margin: 0;
+}
+
+.confirm-grid dt {
+    font-size: 0.85rem;
+    color: #6d5a50;
+}
+
+.confirm-grid dd {
+    margin: 2px 0 10px;
+    font-weight: bold;
+}
+
+/* ---------- Media ---------- */
+
+details {
+    margin-top: 12px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--brown-600);
+    padding: 6px 0;
+}
+
+audio,
+video {
+    max-width: 100%;
+    margin-top: 8px;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    background-color: var(--brown-800);
+    color: var(--cream);
+    padding: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

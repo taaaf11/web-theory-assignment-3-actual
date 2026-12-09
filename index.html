@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Bright Future Training Academy - short computer courses in Lahore. Build your own training plan."
+        />
+        <title>Home | Bright Future Training Academy</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Name: Muhammad Altaaf || Roll no: 443 -->
+        <header>
+            <h1>Bright Future Training Academy</h1>
+            <p>Learn. Practice. Grow.</p>
+        </header>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="planner.html">Plan &amp; Fees</a>
+            <a href="registration.html">Registration</a>
+        </nav>
+
+        <main class="wrap">
+            <section class="card" aria-labelledby="welcome-heading">
+                <h2 id="welcome-heading">Welcome to Our Academy</h2>
+                <p class="lede">
+                    Bright Future Training Academy runs short, practical
+                    computer courses for students and beginners in Lahore.
+                    Classes are small, every course ends with a real project,
+                    and you can take more than one course in the same batch.
+                </p>
+                <p>
+                    This site is a working course planner. Open the
+                    <a href="planner.html">Plan &amp; Fees</a> page, pick the
+                    courses and seats you want, and the page calculates your
+                    training fee, applies the multi-course discount and checks
+                    the total against your budget. When you are happy with the
+                    quotation, send us a request on the
+                    <a href="registration.html">Registration</a> page.
+                </p>
+
+                <div class="form-actions">
+                    <button
+                        type="button"
+                        class="btn"
+                        onclick="showWelcomeMessage()"
+                    >
+                        Say hello
+                    </button>
+                    <a class="btn btn--ghost" href="planner.html"
+                        >Start planning</a
+                    >
+                </div>
+                <p class="message message--ok" id="welcomeMessage"></p>
+
+                <figure class="hero-figure">
+                    <img
+                        src="images/academy.png"
+                        alt="Illustration of a classroom desk with a chalkboard showing HTML and CSS, a laptop, a stack of books and a cup of tea"
+                    />
+                    <figcaption class="muted">
+                        A typical classroom: one trainer, a small group, a real
+                        project on the screen.
+                    </figcaption>
+                </figure>
+            </section>
+
+            <section class="card" aria-labelledby="summary-heading">
+                <h2 id="summary-heading">Academy at a Glance</h2>
+                <p class="muted">
+                    These numbers are calculated from <code>data.js</code> every
+                    time this page loads.
+                </p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-value" id="availableCount"
+                            >&mdash;</span
+                        >
+                        <span class="stat-label">courses with seats open</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="lowestPrice">&mdash;</span>
+                        <span class="stat-label">lowest course fee</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="highestPrice"
+                            >&mdash;</span
+                        >
+                        <span class="stat-label">highest course fee</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="seatCount">&mdash;</span>
+                        <span class="stat-label">seats available in total</span>
+                    </div>
+                </div>
+
+                <h3>Course categories</h3>
+                <ul class="chips" id="categoryList"></ul>
+                <p class="muted" id="summaryNote"></p>
+            </section>
+
+            <section class="card" aria-labelledby="media-heading">
+                <h2 id="media-heading">Meet the Academy</h2>
+                <p>
+                    A short welcome from our trainer, and a look around the
+                    classroom.
+                </p>
+                <details>
+                    <summary>Listen and watch (audio &amp; video)</summary>
+                    <h3>Welcome message (audio)</h3>
+                    <audio controls>
+                        <source
+                            src="audios/intro-audio.mp3"
+                            type="audio/mpeg"
+                        />
+                        Your browser does not support the audio element.
+                    </audio>
+                    <h3>Academy introduction (video)</h3>
+                    <video controls width="640" height="360">
+                        <source src="videos/intro-video.mp4" type="video/mp4" />
+                        Your browser does not support the video element.
+                    </video>
+                </details>
+            </section>
+
+            <section class="note" aria-labelledby="js-note-heading">
+                <h2 id="js-note-heading">
+                    JavaScript is required for planning
+                </h2>
+                <p>
+                    The planner on this site needs JavaScript. It builds the
+                    course list, calculates your quotation and checks your
+                    budget inside the browser, so with scripting turned off the
+                    planner cannot run and the fees will not be calculated.
+                </p>
+                <p>
+                    If JavaScript is unavailable on your device, please contact
+                    the academy directly and we will prepare a quotation for
+                    you: <strong>info@brightfuture.example</strong> or
+                    <strong>0300-0000000</strong>, Monday to Saturday, 10 am to
+                    6 pm.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>
+                Contact: info@brightfuture.example | Phone: 0300-0000000 |
+                Lahore, Pakistan
+            </p>
+            <p>
+                &copy; 2026 Bright Future Training Academy. Website by Muhammad
+                Altaaf (Roll no 443).
+            </p>
+        </footer>
+
+        <script src="data.js"></script>
+        <script>
+            "use strict";
+
+            // Money helper used in the summary text: PKR 12,000
+            function formatPrice(amount) {
+                return "PKR " + amount.toLocaleString("en-PK");
+            }
+
+            // Inline handler target: a simple welcome message
+            function showWelcomeMessage() {
+                const messageBox = document.getElementById("welcomeMessage");
+                const openCourses = countAvailableCourses(COURSES);
+
+                alert(
+                    "Welcome to Bright Future Training Academy!\n\n" +
+                        "We have " +
+                        openCourses +
+                        " courses open for the next batch. " +
+                        "Click 'Start planning' to build your own training plan.",
+                );
+
+                messageBox.textContent =
+                    "Thanks for stopping by. " +
+                    openCourses +
+                    " courses are open for the next batch.";
+            }
+
+            function countAvailableCourses(courseList) {
+                let count = 0;
+
+                for (let index = 0; index < courseList.length; index++) {
+                    if (courseList[index].capacity > 0) {
+                        count = count + 1;
+                    }
+                }
+
+                return count;
+            }
+
+            // One pass over the array for the lowest fee, highest fee and seats
+            function summariseCourses(courseList) {
+                let lowest = courseList[0].price;
+                let highest = courseList[0].price;
+                let seats = 0;
+                let openCourses = 0;
+
+                for (let index = 0; index < courseList.length; index++) {
+                    const course = courseList[index];
+
+                    if (course.capacity > 0) {
+                        openCourses = openCourses + 1;
+                        seats = seats + course.capacity;
+                    }
+
+                    if (course.price < lowest) {
+                        lowest = course.price;
+                    }
+                    if (course.price > highest) {
+                        highest = course.price;
+                    }
+                }
+
+                return {
+                    openCourses: openCourses,
+                    lowest: lowest,
+                    highest: highest,
+                    seats: seats,
+                };
+            }
+
+            function collectCategories(courseList) {
+                const categories = [];
+
+                for (let index = 0; index < courseList.length; index++) {
+                    const category = courseList[index].category;
+                    if (categories.indexOf(category) === -1) {
+                        categories.push(category);
+                    }
+                }
+
+                return categories;
+            }
+
+            function renderSummary() {
+                const summary = summariseCourses(COURSES);
+
+                document.getElementById("availableCount").textContent = String(
+                    summary.openCourses,
+                );
+                document.getElementById("lowestPrice").textContent =
+                    formatPrice(summary.lowest);
+                document.getElementById("highestPrice").textContent =
+                    formatPrice(summary.highest);
+                document.getElementById("seatCount").textContent = String(
+                    summary.seats,
+                );
+
+                const categoryList = document.getElementById("categoryList");
+                const categories = collectCategories(COURSES);
+                categoryList.textContent = "";
+
+                for (let index = 0; index < categories.length; index++) {
+                    const item = document.createElement("li");
+                    item.textContent = categories[index];
+                    categoryList.appendChild(item);
+                }
+
+                document.getElementById("summaryNote").textContent =
+                    "Fees shown are per student for the full course. The " +
+                    lowestToHighestText(summary) +
+                    " range is spread across the above " +
+                    categories.length +
+                    " categories.";
+            }
+
+            function lowestToHighestText(summary) {
+                return (
+                    formatPrice(summary.lowest) +
+                    " to " +
+                    formatPrice(summary.highest)
+                );
+            }
+
+            renderSummary();
+            console.log("Home summary rendered from data.js:", COURSES.length);
+        </script>
+    </body>
+</html>

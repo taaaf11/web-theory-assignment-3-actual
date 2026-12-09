@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Choose training courses, set seat quantities and get an instant quotation."
+        />
+        <title>Plan &amp; Fees | Bright Future Training Academy</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Name: Muhammad Altaaf || Roll no: 443 -->
+        <header>
+            <h1>Bright Future Training Academy</h1>
+            <p>Plan your courses and see the fee</p>
+        </header>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html" aria-current="page">Plan &amp; Fees</a>
+            <a href="registration.html">Registration</a>
+        </nav>
+
+        <main class="wrap">
+            <section class="card" aria-labelledby="planner-heading">
+                <h2 id="planner-heading">Build Your Training Plan</h2>
+                <p class="lede">
+                    Search the catalogue, add up to a few seats of each course,
+                    and the quotation below updates as you go. Your plan stays
+                    in place while you search.
+                </p>
+                <ul class="chips" id="ruleList">
+                    <li id="ruleDiscount">&mdash;</li>
+                    <li id="ruleCharge">&mdash;</li>
+                    <li id="ruleLimit">&mdash;</li>
+                    <li id="ruleSeats">&mdash;</li>
+                </ul>
+            </section>
+
+            <div class="planner-grid">
+                <section class="card" aria-labelledby="catalogue-heading">
+                    <h2 id="catalogue-heading">Course Catalogue</h2>
+
+                    <div class="filters">
+                        <div class="field">
+                            <label for="searchInput"
+                                >Search by course name</label
+                            >
+                            <input
+                                type="search"
+                                id="searchInput"
+                                placeholder="e.g. python"
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter">
+                                <option value="all">All categories</option>
+                            </select>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn--ghost"
+                            id="showAllBtn"
+                        >
+                            Show all
+                        </button>
+                    </div>
+
+                    <p class="message" id="addMessage"></p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <caption>
+                                Next batch. Seats left go down as you build your
+                                plan.
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Course</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col" class="num">Fee / seat</th>
+                                    <th scope="col" class="num">Seats left</th>
+                                    <th
+                                        scope="col"
+                                        class="num qty-input-padding-0"
+                                    >
+                                        Qty
+                                    </th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="catalogueBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="empty-state" id="noResults" hidden></p>
+                    <p class="muted" id="resultCount"></p>
+                </section>
+
+                <aside class="card" aria-labelledby="plan-heading">
+                    <h2 id="plan-heading">Your Plan</h2>
+
+                    <div class="table-wrap">
+                        <table>
+                            <caption>
+                                Selected courses
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Course</th>
+                                    <th scope="col" class="num">Qty</th>
+                                    <th scope="col" class="num">Cost</th>
+                                    <th scope="col">
+                                        <span class="sr-only">Remove</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="planBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="empty-state" id="planEmpty">
+                        Your plan is empty. Add a course from the catalogue to
+                        see a quotation.
+                    </p>
+
+                    <h3>Quotation</h3>
+                    <dl class="summary-list">
+                        <div class="summary-row">
+                            <dt>Different courses</dt>
+                            <dd id="distinctCount">0</dd>
+                        </div>
+                        <div class="summary-row">
+                            <dt>Subtotal</dt>
+                            <dd id="subtotalValue">PKR 0.00</dd>
+                        </div>
+                        <div class="summary-row">
+                            <dt>
+                                Discount (<span id="discountRate">8</span>%)
+                            </dt>
+                            <dd id="discountValue">PKR 0.00</dd>
+                        </div>
+                        <div class="summary-row">
+                            <dt>Service charge</dt>
+                            <dd id="serviceChargeValue">PKR 0.00</dd>
+                        </div>
+                        <div class="summary-row summary-row--total">
+                            <dt>Final total</dt>
+                            <dd id="totalValue">PKR 0.00</dd>
+                        </div>
+                    </dl>
+                    <p class="message" id="quoteMessage"></p>
+
+                    <h3>Budget check</h3>
+                    <div class="field">
+                        <label for="budgetInput">Your budget (PKR)</label>
+                        <input
+                            type="text"
+                            id="budgetInput"
+                            inputmode="decimal"
+                            placeholder="e.g. 25000"
+                            autocomplete="off"
+                        />
+                    </div>
+                    <p class="message" id="budgetMessage"></p>
+
+                    <div class="form-actions">
+                        <button
+                            type="button"
+                            class="btn btn--danger"
+                            id="clearPlanBtn"
+                        >
+                            Clear plan
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <section class="note" aria-labelledby="help-heading">
+                <h2 id="help-heading">How the fee is worked out</h2>
+                <p>
+                    Subtotal is each course fee multiplied by the seats you
+                    chose. The discount is taken from the subtotal only, then
+                    one service charge is added. Numbers are kept as real
+                    numbers while calculating and rounded only for display.
+                </p>
+                <p class="muted">
+                    JavaScript is needed for this page. If the catalogue does
+                    not appear, please contact info@brightfuture.example or call
+                    0300-0000000 and we will prepare the quotation for you.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>
+                Contact: info@brightfuture.example | Phone: 0300-0000000 |
+                Lahore, Pakistan
+            </p>
+            <p>
+                &copy; 2026 Bright Future Training Academy. Website by Muhammad
+                Altaaf (Roll no 443).
+            </p>
+        </footer>
+
+        <script src="data.js"></script>
+        <script src="planner.js"></script>
+    </body>
+</html>

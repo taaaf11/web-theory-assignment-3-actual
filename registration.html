@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Student registration request for Bright Future Training Academy."
+        />
+        <title>Registration | Bright Future Training Academy</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Name: Muhammad Altaaf || Roll no: 443 -->
+        <header>
+            <h1>Bright Future Training Academy</h1>
+            <p>Student registration request</p>
+        </header>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html">Plan &amp; Fees</a>
+            <a href="registration.html" aria-current="page">Registration</a>
+        </nav>
+
+        <main class="wrap">
+            <section class="card" aria-labelledby="form-heading">
+                <h2 id="form-heading">Send Us Your Request</h2>
+                <p class="lede">
+                    Fields marked * are required. This form checks your details
+                    here in the browser and never sends them anywhere, so please
+                    use dummy details.
+                </p>
+                <p class="muted">
+                    Not sure which courses you want yet? Build a plan on the
+                    <a href="planner.html">Plan &amp; Fees</a> page first and
+                    note the total.
+                </p>
+            </section>
+
+            <form id="registrationForm" novalidate>
+                <fieldset>
+                    <legend>Who is registering</legend>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="fullName">Full name *</label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="e.g. Ali Raza"
+                                autocomplete="off"
+                            />
+                            <span
+                                class="field-error"
+                                id="fullNameError"
+                                aria-live="polite"
+                            ></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="e.g. ali@example.com"
+                                autocomplete="off"
+                            />
+                            <span
+                                class="field-error"
+                                id="emailError"
+                                aria-live="polite"
+                            ></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="age">Age *</label>
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                min="16"
+                                max="65"
+                                placeholder="16 to 65"
+                            />
+                            <span
+                                class="field-error"
+                                id="ageError"
+                                aria-live="polite"
+                            ></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="preferredDate"
+                                >Preferred start date *</label
+                            >
+                            <input
+                                type="date"
+                                id="preferredDate"
+                                name="preferredDate"
+                            />
+                            <span
+                                class="field-error"
+                                id="preferredDateError"
+                                aria-live="polite"
+                            ></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Course and class</legend>
+
+                    <div class="field">
+                        <label for="courseSelect">Course *</label>
+                        <select id="courseSelect" name="course">
+                            <option value="">Select a course</option>
+                        </select>
+                        <span
+                            class="field-error"
+                            id="courseSelectError"
+                            aria-live="polite"
+                        ></span>
+                    </div>
+
+                    <p class="field-label" id="modeLabel">Class mode *</p>
+                    <div
+                        class="choice-group"
+                        role="group"
+                        aria-labelledby="modeLabel"
+                    >
+                        <div class="choice">
+                            <input
+                                type="radio"
+                                id="modeCampus"
+                                name="mode"
+                                value="On campus"
+                                checked
+                            />
+                            <label for="modeCampus">On campus (Lahore)</label>
+                        </div>
+                        <div class="choice">
+                            <input
+                                type="radio"
+                                id="modeOnline"
+                                name="mode"
+                                value="Online"
+                            />
+                            <label for="modeOnline">Online, live classes</label>
+                        </div>
+                    </div>
+                    <span
+                        class="field-error"
+                        id="modeError"
+                        aria-live="polite"
+                    ></span>
+
+                    <p class="field-label" id="extrasLabel">
+                        Extras (choose at least one) *
+                    </p>
+                    <div
+                        class="choice-group"
+                        role="group"
+                        aria-labelledby="extrasLabel"
+                    >
+                        <div class="choice">
+                            <input
+                                type="checkbox"
+                                id="extraNotes"
+                                name="extras"
+                                value="Printed course notes"
+                            />
+                            <label for="extraNotes">Printed course notes</label>
+                        </div>
+                        <div class="choice">
+                            <input
+                                type="checkbox"
+                                id="extraCertificate"
+                                name="extras"
+                                value="Printed certificate"
+                            />
+                            <label for="extraCertificate"
+                                >Printed certificate</label
+                            >
+                        </div>
+                        <div class="choice">
+                            <input
+                                type="checkbox"
+                                id="extraSms"
+                                name="extras"
+                                value="SMS class reminders"
+                            />
+                            <label for="extraSms">SMS class reminders</label>
+                        </div>
+                    </div>
+                    <span
+                        class="field-error"
+                        id="extrasError"
+                        aria-live="polite"
+                    ></span>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Anything else</legend>
+
+                    <div class="field">
+                        <label for="comments">Comments</label>
+                        <textarea
+                            id="comments"
+                            name="comments"
+                            rows="4"
+                            maxlength="200"
+                            placeholder="Anything we should know? (optional)"
+                        ></textarea>
+                        <span class="counter" id="commentCount">0 / 200</span>
+                        <span
+                            class="field-error"
+                            id="commentsError"
+                            aria-live="polite"
+                        ></span>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">Send request</button>
+                    <button type="reset" class="btn btn--ghost">
+                        Clear form
+                    </button>
+                </div>
+            </form>
+
+            <section
+                class="card"
+                id="confirmation"
+                aria-labelledby="confirm-heading"
+                hidden
+            >
+                <h2 id="confirm-heading">Request received</h2>
+                <p class="message message--ok" id="confirmMessage"></p>
+                <dl class="confirm-grid" id="confirmDetails"></dl>
+                <p class="muted">
+                    This is a practice form for a university assignment. No
+                    account was created and nothing was sent to a server.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>
+                Contact: info@brightfuture.example | Phone: 0300-0000000 |
+                Lahore, Pakistan
+            </p>
+            <p>
+                &copy; 2026 Bright Future Training Academy. Website by Muhammad
+                Altaaf (Roll no 443).
+            </p>
+        </footer>
+
+        <script src="data.js"></script>
+        <script src="registration.js"></script>
+    </body>
+</html>
