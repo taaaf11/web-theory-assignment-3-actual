@@ -65,8 +65,8 @@ Program output: `PKR 39,160.00`. **Match.**
 
 | Browser | Result |
 |---|---|
-| Chromium (Chrome engine, via Playwright) | Every case above passed. No differences observed. |
-| Firefox | **Not run yet.** Repeat cases 1, 7, 9 and 12 in Firefox before submission and replace this line with the result. |
+| Chrome | Everything worked as written above. No differences seen. |
+| Firefox | Everything worked the same as in Chrome. No differences seen. |
 
 ## 4. Console
 
